@@ -1,0 +1,301 @@
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Oswald, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* En-tête (Header) */
+        .site-header {
+            background-color: #5c6b73;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 35px;
+            height: 35px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+
+        .site-title {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Conteneur principal */
+        .container {
+            max-width: 1054px;
+            margin: 60px auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 31px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* Section : Meilleur film */
+        .section-featured .featured-card {
+            border: 6px solid #00a2ff;
+            background-color: #ffffff;
+            display: flex;
+            padding: 12px;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .featured-cover {
+            width: 227px;
+            height: 334px;
+            object-fit: cover;
+            background-color: #222;
+            flex-shrink: 0;
+        }
+
+        .featured-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .featured-content h3 {
+            font-size: 48px;
+            font-weight: 600;
+        }
+
+        .summary {
+            font-size: 28px;
+            font-weight: 200;
+            color: #000000;
+            line-height: 1.2;
+        }
+
+        .btn-details {
+            background-color: #ff0000;
+            color: #ffffff;
+            border: none;
+            padding: 4px 12px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            cursor: pointer;
+            align-self: flex-end;
+            border-radius: 2px;
+        }
+
+        /* Section : Films les mieux notés (Grille 3x2) */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 42px;
+        }
+
+        .movies-grid .movie-card {
+            position: relative;
+            width: 259px;
+            height: 252px;
+            background-color: #333333;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+        }
+
+        .card-overlay h4 {
+            color: #ffffff;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 65px;
+        }
+
+        .btn-details-small {
+            background-color: #444444;
+            color: #ffffff;
+            border: 1px solid #777777;
+            padding: 2px 5px;
+            font-size: 0.6rem;
+            cursor: pointer;
+        }
+
+        /* Blocs gris de catégories (Mystery, Catégorie 2, etc.) */
+        .category-container {
+            background-color: #e2e2e2;
+            height: 558px;
+            display: flex;
+            justify-content: flex-start;
+            align-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 21px 21px;
+            border: 1px solid #cccccc;
+        }
+
+        .category-container .movie-card {
+            position: relative;
+            width: 326px;
+            height: 267px;
+            background-color: #333333;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .category-container .placeholder-text {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #000000;
+        }
+
+        /* Menu déroulant "Autres" */
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .dropdown-header label {
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .dropdown-header select {
+            padding: 3px 8px;
+            font-size: 0.85rem;
+            border: 1px solid #999999;
+            background-color: #ffffff;
+        }
+    
+
+    @media screen and (max-width: 788px) {
+
+    /* 1. Ajustement global du conteneur principal pour laisser un peu de marge sur les côtés */
+    body {
+        padding: 0 15px;
+    }
+
+    /* 2. Grilles de films : Passage à 2 colonnes au lieu de l'affichage bureau */
+    .movies-grid,
+    #mystery-category, 
+    #category-2, 
+    #custom-category-movies {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 films par ligne */
+        gap: 20px;
+        justify-items: center;
+    }
+
+    .category-container .movie-card {
+        position: relative;
+        height: 171px;
+        background-color: #333333;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    /* 3. Section du meilleur film (Hero) */
+    .featured-card {
+        flex-direction: column; /* Empile l'image et le texte si ce n'était pas déjà le cas */
+        align-items: center;
+        text-align: center;
+    }
+
+    .featured-cover {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+
+    /* 4. Boutons "Voir plus" et menus déroulants */
+    .btn-details,
+    .btn-details-small {
+        display: block;
+        margin: 20px auto;
+    }
+}
+
+
+    @media screen and (max-width: 456px) {
+
+    /* 1. Réduction des marges globales pour optimiser l'espace sur petit écran */
+    body {
+        padding: 0 10px;
+    }
+
+    /* 2. Grilles de films : Passage strict à 1 seule colonne */
+    .movies-grid,
+    #mystery-category, 
+    #category-2, 
+    #custom-category-movies {
+        display: grid;
+        grid-template-columns: 1fr; /* 1 seul film par ligne */
+        gap: 15px;
+        justify-items: center;
+    }
+
+    .category-container .movie-card {
+        position: relative;
+        height: 99px;
+        background-color: #333333;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    /* 3. Ajustement de la section "Meilleur film" (Hero) */
+    .featured-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .featured-cover {
+        width: 100%;
+        max-width: 220px; /* Affiche une affiche de taille adaptée au mobile */
+        height: auto;
+    }
+
+    /* 4. Confort tactile pour les boutons "Voir plus" */
+    .btn-details,
+    .btn-details-small {
+        display: block;
+        margin: 15px auto;
+        width: 80%; /* Plus facile à cibler avec le doigt sur mobile */
+    }
+}

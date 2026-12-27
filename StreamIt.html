@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustStreamIt - Vidéos à la demande</title>
+    <link rel="stylesheet" href="style_StreamIt.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- En-tête / Logo -->
+    <header class="site-header">
+        <div class="logo-container">
+            <img src="Images/StreamIt_logo.png" alt="Logo JustStreamIt" class="logo-img">
+            <span class="site-title">Vidéos à la demande</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Section 1 : Meilleur film -->
+        <section class="section-featured">
+            <h2>Meilleur film</h2>
+            <article class="featured-card">
+                <img src="Images/the_big_lebowski_logo.png" alt="Affiche The Big Lebowski" class="featured-cover">
+                <div class="featured-content">
+                    <h3>The Big Lebowski</h3>
+                    <p class="summary">
+                        Jeff "The Dude" Lebowski, mistaken for a millionaire of the same name, seeks restitution for his ruined rug and enlists his bowling buddies to help get it.
+                    </p>
+                    <button class="btn-details">Détails</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 2 : Films les mieux notés -->
+        <section class="section-movies">
+            <h2>Films les mieux notés</h2>
+            <div class="movies-grid" id="top-rated-movies-container">
+                <!-- Les 6 films les mieux notés seront injectés dynamiquement ici par le JS -->
+            </div>
+        </section>
+
+        <!-- Section 3 : Catégorie Mystery -->
+        <section class="section-movies">
+            <h2>Mystery</h2>
+            <div class="category-container" id="mystery-category">
+                <!-- Zone de chargement des films de cette catégorie -->
+            </div>
+        </section>
+
+        <!-- Section 4 : Catégorie 2 -->
+        <section class="section-movies">
+            <h2>Catégorie 2</h2>
+            <div class="category-container" id="category-2">
+                <!-- Zone de chargement des films de cette catégorie -->
+            </div>
+        </section>
+
+        <!-- Section 5 : Menu déroulant "Autres" -->
+        <section class="section-movies">
+            <div class="dropdown-header">
+                <label for="category-select"><strong>Autres :</strong></label>
+                <select id="category-select" name="category">
+                    <option value="Action">Films d'action</option>
+                    <option value="Comedy" selected>Comédies</option>
+                    <option value="Family">Famille</option>
+                    <option value="Fantasy">Films de fantasy</option>
+                    <option value="Horror">Films d'horreur</option>
+                    <option value="Sci-Fi">Science-fiction</option>
+                    <option value="Western">Westerns</option>
+                </select>
+            </div>
+            
+            <div class="category-container" id="custom-category-movies">
+                <!-- Zone dynamique où s'afficheront les films de la catégorie choisie -->
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script_StreamIt.js"></script>
+</body>
+</html>
